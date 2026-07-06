@@ -9,50 +9,435 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as PublicRouteImport } from './routes/_public'
+import { Route as PrivateRouteImport } from './routes/_private'
+import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as ApiThreadsRouteImport } from './routes/api/threads'
+import { Route as ApiPersonasRouteImport } from './routes/api/personas'
+import { Route as PublicSignupRouteImport } from './routes/_public/signup'
+import { Route as PublicLoginRouteImport } from './routes/_public/login'
+import { Route as PrivateChatRouteRouteImport } from './routes/_private/chat/route'
+import { Route as PrivateChatIndexRouteImport } from './routes/_private/chat/index'
+import { Route as ApiThreadsIdRouteImport } from './routes/api/threads.$id'
+import { Route as ApiPersonasIdRouteImport } from './routes/api/personas.$id'
+import { Route as ApiAuthSignupRouteImport } from './routes/api/auth/signup'
+import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
+import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
+import { Route as PrivateChatThreadIdRouteImport } from './routes/_private/chat/$threadId'
+import { Route as ApiThreadsIdMessagesRouteImport } from './routes/api/threads.$id.messages'
 
-const IndexRoute = IndexRouteImport.update({
+const PublicRoute = PublicRouteImport.update({
+  id: '/_public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivateRoute = PrivateRouteImport.update({
+  id: '/_private',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PublicRoute,
+} as any)
+const ApiThreadsRoute = ApiThreadsRouteImport.update({
+  id: '/api/threads',
+  path: '/api/threads',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPersonasRoute = ApiPersonasRouteImport.update({
+  id: '/api/personas',
+  path: '/api/personas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicSignupRoute = PublicSignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicLoginRoute = PublicLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PrivateChatRouteRoute = PrivateChatRouteRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => PrivateRoute,
+} as any)
+const PrivateChatIndexRoute = PrivateChatIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PrivateChatRouteRoute,
+} as any)
+const ApiThreadsIdRoute = ApiThreadsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiThreadsRoute,
+} as any)
+const ApiPersonasIdRoute = ApiPersonasIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPersonasRoute,
+} as any)
+const ApiAuthSignupRoute = ApiAuthSignupRouteImport.update({
+  id: '/api/auth/signup',
+  path: '/api/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthMeRoute = ApiAuthMeRouteImport.update({
+  id: '/api/auth/me',
+  path: '/api/auth/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivateChatThreadIdRoute = PrivateChatThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => PrivateChatRouteRoute,
+} as any)
+const ApiThreadsIdMessagesRoute = ApiThreadsIdMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => ApiThreadsIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof PublicIndexRoute
+  '/chat': typeof PrivateChatRouteRouteWithChildren
+  '/login': typeof PublicLoginRoute
+  '/signup': typeof PublicSignupRoute
+  '/api/personas': typeof ApiPersonasRouteWithChildren
+  '/api/threads': typeof ApiThreadsRouteWithChildren
+  '/chat/$threadId': typeof PrivateChatThreadIdRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/signup': typeof ApiAuthSignupRoute
+  '/api/personas/$id': typeof ApiPersonasIdRoute
+  '/api/threads/$id': typeof ApiThreadsIdRouteWithChildren
+  '/chat/': typeof PrivateChatIndexRoute
+  '/api/threads/$id/messages': typeof ApiThreadsIdMessagesRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof PublicIndexRoute
+  '/login': typeof PublicLoginRoute
+  '/signup': typeof PublicSignupRoute
+  '/api/personas': typeof ApiPersonasRouteWithChildren
+  '/api/threads': typeof ApiThreadsRouteWithChildren
+  '/chat/$threadId': typeof PrivateChatThreadIdRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/signup': typeof ApiAuthSignupRoute
+  '/api/personas/$id': typeof ApiPersonasIdRoute
+  '/api/threads/$id': typeof ApiThreadsIdRouteWithChildren
+  '/chat': typeof PrivateChatIndexRoute
+  '/api/threads/$id/messages': typeof ApiThreadsIdMessagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_private': typeof PrivateRouteWithChildren
+  '/_public': typeof PublicRouteWithChildren
+  '/_private/chat': typeof PrivateChatRouteRouteWithChildren
+  '/_public/login': typeof PublicLoginRoute
+  '/_public/signup': typeof PublicSignupRoute
+  '/api/personas': typeof ApiPersonasRouteWithChildren
+  '/api/threads': typeof ApiThreadsRouteWithChildren
+  '/_public/': typeof PublicIndexRoute
+  '/_private/chat/$threadId': typeof PrivateChatThreadIdRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/signup': typeof ApiAuthSignupRoute
+  '/api/personas/$id': typeof ApiPersonasIdRoute
+  '/api/threads/$id': typeof ApiThreadsIdRouteWithChildren
+  '/_private/chat/': typeof PrivateChatIndexRoute
+  '/api/threads/$id/messages': typeof ApiThreadsIdMessagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chat'
+    | '/login'
+    | '/signup'
+    | '/api/personas'
+    | '/api/threads'
+    | '/chat/$threadId'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/signup'
+    | '/api/personas/$id'
+    | '/api/threads/$id'
+    | '/chat/'
+    | '/api/threads/$id/messages'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/api/personas'
+    | '/api/threads'
+    | '/chat/$threadId'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/signup'
+    | '/api/personas/$id'
+    | '/api/threads/$id'
+    | '/chat'
+    | '/api/threads/$id/messages'
+  id:
+    | '__root__'
+    | '/_private'
+    | '/_public'
+    | '/_private/chat'
+    | '/_public/login'
+    | '/_public/signup'
+    | '/api/personas'
+    | '/api/threads'
+    | '/_public/'
+    | '/_private/chat/$threadId'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/signup'
+    | '/api/personas/$id'
+    | '/api/threads/$id'
+    | '/_private/chat/'
+    | '/api/threads/$id/messages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  PrivateRoute: typeof PrivateRouteWithChildren
+  PublicRoute: typeof PublicRouteWithChildren
+  ApiPersonasRoute: typeof ApiPersonasRouteWithChildren
+  ApiThreadsRoute: typeof ApiThreadsRouteWithChildren
+  ApiAuthLoginRoute: typeof ApiAuthLoginRoute
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiAuthMeRoute: typeof ApiAuthMeRoute
+  ApiAuthSignupRoute: typeof ApiAuthSignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_private': {
+      id: '/_private'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PrivateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/': {
+      id: '/_public/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/api/threads': {
+      id: '/api/threads'
+      path: '/api/threads'
+      fullPath: '/api/threads'
+      preLoaderRoute: typeof ApiThreadsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/personas': {
+      id: '/api/personas'
+      path: '/api/personas'
+      fullPath: '/api/personas'
+      preLoaderRoute: typeof ApiPersonasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/signup': {
+      id: '/_public/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof PublicSignupRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/login': {
+      id: '/_public/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof PublicLoginRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_private/chat': {
+      id: '/_private/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof PrivateChatRouteRouteImport
+      parentRoute: typeof PrivateRoute
+    }
+    '/_private/chat/': {
+      id: '/_private/chat/'
+      path: '/'
+      fullPath: '/chat/'
+      preLoaderRoute: typeof PrivateChatIndexRouteImport
+      parentRoute: typeof PrivateChatRouteRoute
+    }
+    '/api/threads/$id': {
+      id: '/api/threads/$id'
+      path: '/$id'
+      fullPath: '/api/threads/$id'
+      preLoaderRoute: typeof ApiThreadsIdRouteImport
+      parentRoute: typeof ApiThreadsRoute
+    }
+    '/api/personas/$id': {
+      id: '/api/personas/$id'
+      path: '/$id'
+      fullPath: '/api/personas/$id'
+      preLoaderRoute: typeof ApiPersonasIdRouteImport
+      parentRoute: typeof ApiPersonasRoute
+    }
+    '/api/auth/signup': {
+      id: '/api/auth/signup'
+      path: '/api/auth/signup'
+      fullPath: '/api/auth/signup'
+      preLoaderRoute: typeof ApiAuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/me': {
+      id: '/api/auth/me'
+      path: '/api/auth/me'
+      fullPath: '/api/auth/me'
+      preLoaderRoute: typeof ApiAuthMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_private/chat/$threadId': {
+      id: '/_private/chat/$threadId'
+      path: '/$threadId'
+      fullPath: '/chat/$threadId'
+      preLoaderRoute: typeof PrivateChatThreadIdRouteImport
+      parentRoute: typeof PrivateChatRouteRoute
+    }
+    '/api/threads/$id/messages': {
+      id: '/api/threads/$id/messages'
+      path: '/messages'
+      fullPath: '/api/threads/$id/messages'
+      preLoaderRoute: typeof ApiThreadsIdMessagesRouteImport
+      parentRoute: typeof ApiThreadsIdRoute
     }
   }
 }
 
+interface PrivateChatRouteRouteChildren {
+  PrivateChatThreadIdRoute: typeof PrivateChatThreadIdRoute
+  PrivateChatIndexRoute: typeof PrivateChatIndexRoute
+}
+
+const PrivateChatRouteRouteChildren: PrivateChatRouteRouteChildren = {
+  PrivateChatThreadIdRoute: PrivateChatThreadIdRoute,
+  PrivateChatIndexRoute: PrivateChatIndexRoute,
+}
+
+const PrivateChatRouteRouteWithChildren =
+  PrivateChatRouteRoute._addFileChildren(PrivateChatRouteRouteChildren)
+
+interface PrivateRouteChildren {
+  PrivateChatRouteRoute: typeof PrivateChatRouteRouteWithChildren
+}
+
+const PrivateRouteChildren: PrivateRouteChildren = {
+  PrivateChatRouteRoute: PrivateChatRouteRouteWithChildren,
+}
+
+const PrivateRouteWithChildren =
+  PrivateRoute._addFileChildren(PrivateRouteChildren)
+
+interface PublicRouteChildren {
+  PublicLoginRoute: typeof PublicLoginRoute
+  PublicSignupRoute: typeof PublicSignupRoute
+  PublicIndexRoute: typeof PublicIndexRoute
+}
+
+const PublicRouteChildren: PublicRouteChildren = {
+  PublicLoginRoute: PublicLoginRoute,
+  PublicSignupRoute: PublicSignupRoute,
+  PublicIndexRoute: PublicIndexRoute,
+}
+
+const PublicRouteWithChildren =
+  PublicRoute._addFileChildren(PublicRouteChildren)
+
+interface ApiPersonasRouteChildren {
+  ApiPersonasIdRoute: typeof ApiPersonasIdRoute
+}
+
+const ApiPersonasRouteChildren: ApiPersonasRouteChildren = {
+  ApiPersonasIdRoute: ApiPersonasIdRoute,
+}
+
+const ApiPersonasRouteWithChildren = ApiPersonasRoute._addFileChildren(
+  ApiPersonasRouteChildren,
+)
+
+interface ApiThreadsIdRouteChildren {
+  ApiThreadsIdMessagesRoute: typeof ApiThreadsIdMessagesRoute
+}
+
+const ApiThreadsIdRouteChildren: ApiThreadsIdRouteChildren = {
+  ApiThreadsIdMessagesRoute: ApiThreadsIdMessagesRoute,
+}
+
+const ApiThreadsIdRouteWithChildren = ApiThreadsIdRoute._addFileChildren(
+  ApiThreadsIdRouteChildren,
+)
+
+interface ApiThreadsRouteChildren {
+  ApiThreadsIdRoute: typeof ApiThreadsIdRouteWithChildren
+}
+
+const ApiThreadsRouteChildren: ApiThreadsRouteChildren = {
+  ApiThreadsIdRoute: ApiThreadsIdRouteWithChildren,
+}
+
+const ApiThreadsRouteWithChildren = ApiThreadsRoute._addFileChildren(
+  ApiThreadsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  PrivateRoute: PrivateRouteWithChildren,
+  PublicRoute: PublicRouteWithChildren,
+  ApiPersonasRoute: ApiPersonasRouteWithChildren,
+  ApiThreadsRoute: ApiThreadsRouteWithChildren,
+  ApiAuthLoginRoute: ApiAuthLoginRoute,
+  ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiAuthMeRoute: ApiAuthMeRoute,
+  ApiAuthSignupRoute: ApiAuthSignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
